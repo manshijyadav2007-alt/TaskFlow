@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F4F5FA">
+    <meta name="description" content="TaskFlow - Your personal productivity workspace.">
+
+    <title>TaskFlow — Organize Your Day</title>
+
+    <!-- Manrope Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+<main class="app-layout">
+
+    <!-- DASHBOARD -->
+    <section class="dashboard">
+
+        <header class="topbar">
+            <a href="#" class="brand">
+                <span class="brand-icon">
+                    <i class="fa-solid fa-check-double"></i>
+                </span>
+                TaskFlow
+            </a>
+
+            <span class="workspace-label">MY WORKSPACE</span>
+        </header>
+
+
+        <!-- HERO -->
+        <section class="welcome-section">
+
+            <div class="welcome-content">
+                <span class="eyebrow">YOUR PERSONAL WORKSPACE</span>
+
+                <h1>
+                    Make today<br>
+                    <span>count.</span>
+                </h1>
+
+                <p>
+                    A little progress every day adds up to big results.
+                </p>
+            </div>
+
+            <div class="hero-decoration">
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+
+        </section>
+
+
+        <!-- CALENDAR -->
+        <section class="date-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">YOUR SCHEDULE</span>
+                    <h2>Select a date</h2>
+                </div>
+
+                <button type="button" class="today-button" id="todayButton">
+                    Today
+                </button>
+            </div>
+
+            <div class="date-strip" id="dateStrip"
+                aria-label="Select a date">
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="overview-grid">
+
+            <article class="overview-card">
+                <div class="overview-icon">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                <span class="overview-label">Total tasks</span>
+                <strong id="totalCount">0</strong>
+            </article>
+
+            <article class="overview-card completed-card">
+                <div class="overview-icon">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <span class="overview-label">Completed</span>
+                <strong id="doneCount">0</strong>
+            </article>
+
+            <article class="overview-card pending-card">
+                <div class="overview-icon">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+                <span class="overview-label">Remaining</span>
+                <strong id="pendingCount">0</strong>
+            </article>
+
+        </section>
+
+
+        <!-- TASKS -->
+        <section class="tasks-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">STAY ON TRACK</span>
+                    <h2>Today's tasks</h2>
+                </div>
+
+                <button type="button"
+                    class="add-task-button"
+                    id="openFormButton">
+                    <i class="fa-solid fa-plus"></i>
+                    Add new
+                </button>
+            </div>
+
+
+            <div class="task-filters">
+
+                <button type="button"
+                    class="filter-button active"
+                    data-filter="all"
+                    aria-pressed="true">
+                    All tasks
+                </button>
+
+                <button type="button"
+                    class="filter-button"
+                    data-filter="pending"
+                    aria-pressed="false">
+                    Pending
+                </button>
+
+                <button type="button"
+                    class="filter-button"
+                    data-filter="completed"
+                    aria-pressed="false">
+                    Completed
+                </button>
+
+            </div>
+
+
+            <div class="task-list" id="taskList"></div>
+
+
+            <div class="empty-state" id="emptyState">
+
+                <div class="empty-icon">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                </div>
+
+                <h3>No tasks for this day</h3>
+
+                <p>Add a task and start making progress.</p>
+
+                <button type="button"
+                    class="empty-add-button"
+                    id="emptyAddButton">
+                    Create a task
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- NOTES -->
+        <section class="notes-card">
+
+            <div class="notes-heading">
+
+                <div class="notes-icon">
+                    <i class="fa-regular fa-note-sticky"></i>
+                </div>
+
+                <div>
+                    <h3>Quick notes</h3>
+                    <p>Things you don't want to forget.</p>
+                </div>
+
+            </div>
+
+            <textarea
+                id="notes"
+                maxlength="3000"
+                placeholder="Write something down..."
+                aria-label="Quick notes"></textarea>
+
+            <span id="notesStatus">Saved automatically</span>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <span>Made for better days.</span>
+            <span>TaskFlow © 2026</span>
+        </footer>
+
+    </section>
+
+
+    <!-- CREATE TASK PANEL -->
+    <aside class="create-panel" id="createPanel">
+
+        <div class="panel-header">
+
+            <div class="panel-topline">
+                <i class="fa-solid fa-grip panel-icon"></i>
+
+                <span class="panel-label">TASK MANAGER</span>
+
+                <button type="button"
+                    class="close-panel-button"
+                    id="closePanelButton"
+                    aria-label="Close panel">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <h2>Create <span>task.</span></h2>
+
+            <p>Break your goals into manageable steps.</p>
+
+        </div>
+
+
+        <form id="taskForm">
+
+            <div class="form-field">
+                <label for="taskTitle">WHAT NEEDS TO BE DONE?</label>
+
+                <input type="text"
+                    id="taskTitle"
+                    placeholder="e.g. Complete project report"
+                    maxlength="120"
+                    required>
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-field">
+                    <label for="taskDate">DUE DATE</label>
+
+                    <input type="date"
+                        id="taskDate"
+                        required>
+                </div>
+
+                <div class="form-field">
+                    <label for="taskTime">TIME</label>
+
+                    <input type="time" id="taskTime">
+                </div>
+
+            </div>
+
+
+            <div class="form-field">
+
+                <label>CHOOSE ACTIVITY</label>
+
+                <div class="category-grid" id="categoryGrid">
+
+                    <button type="button"
+                        class="category-button active"
+                        data-category="Idea"
+                        aria-pressed="true">
+                        <i class="fa-regular fa-lightbulb"></i>
+                        <span>Idea</span>
+                    </button>
+
+                    <button type="button"
+                        class="category-button"
+                        data-category="Food"
+                        aria-pressed="false">
+                        <i class="fa-solid fa-utensils"></i>
+                        <span>Food</span>
+                    </button>
+
+                    <button type="button"
+                        class="category-button"
+                        data-category="Work"
+                        aria-pressed="false">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span>Work</span>
+                    </button>
+
+                    <button type="button"
+                        class="category-button"
+                        data-category="Sport"
+                        aria-pressed="false">
+                        <i class="fa-solid fa-dumbbell"></i>
+                        <span>Sport</span>
+                    </button>
+
+                    <button type="button"
+                        class="category-button"
+                        data-category="Music"
+                        aria-pressed="false">
+                        <i class="fa-solid fa-music"></i>
+                        <span>Music</span>
+                    </button>
+
+                    <button type="button"
+                        class="category-button"
+                        data-category="Personal"
+                        aria-pressed="false">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Personal</span>
+                    </button>
+
+                </div>
+            </div>
+
+
+            <div class="form-field">
+
+                <label for="taskPriority">PRIORITY</label>
+
+                <select id="taskPriority">
+                    <option value="low">Low priority</option>
+                    <option value="medium" selected>Medium priority</option>
+                    <option value="high">High priority</option>
+                </select>
+
+            </div>
+
+
+            <div class="form-field">
+
+                <label for="taskPerson">ASSIGNED TO</label>
+
+                <input type="text"
+                    id="taskPerson"
+                    placeholder="Your name or team"
+                    maxlength="60">
+
+            </div>
+
+
+            <div class="form-field">
+
+                <label for="taskDescription">ADDITIONAL DETAILS</label>
+
+                <textarea
+                    id="taskDescription"
+                    rows="3"
+                    maxlength="500"
+                    placeholder="Add more information..."></textarea>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <button type="reset"
+                    class="reset-button"
+                    id="resetButton">
+                    Reset
+                </button>
+
+                <button type="submit" class="create-button">
+                    <i class="fa-solid fa-plus"></i>
+                    Create task
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <div class="panel-footer">
+            <i class="fa-solid fa-shield-halved"></i>
+            Your tasks are saved locally on this device.
+        </div>
+
+    </aside>
+
+</main>
+
+
+<div class="panel-overlay" id="panelOverlay"></div>
+
+<div class="toast" id="toast"
+    role="status"
+    aria-live="polite"></div>
+
+</body>
+</html>
+
+
